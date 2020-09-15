@@ -35,7 +35,7 @@ Blocks start with a two-byte header like `8C 0C`, `8C 06` and `8C 0A`. These are
 The block boundaries do not correspond to any file boundaries, this information is contained elsewhere.
 
 ## Bundle index format
-At the top level of the bundle tree there are two files beginning with underscores that of which contain all the bundle and file information: `_.index.bin`.
+At the top level of the bundle tree there are one file beginning with underscores that of which contain all the bundle and file information: `_.index.bin`.
 
 The binary index file is a compressed bundle that does not contain any data from files. Instead, it holds several lists of information needed to find the containing bundle and the extents for logical files.
 
