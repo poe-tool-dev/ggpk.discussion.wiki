@@ -28,16 +28,14 @@ for (i = 0; i < head.block_count; ++i) {
 }
 ```
 
-At the end of the file are compressed blocks of varying sizes which when uncompressed are 256 KiB in size (matching the common value in the `block_granularity` header?), except for the last one which may be less.
+At the end of the file are compressed blocks of varying sizes which when uncompressed are 256 KiB in size (matching the common value in the `uncompressed_block_granularity` header?), except for the last one which may be less.
 
-Blocks start with a two-byte header like `8C 0C` and `8C 06`. These are Oodle headers for the Kraken and Leviathan compression methods. These are not exhaustive and include ones that have an uncompressed payload, but they all feed into Oodle.
+Blocks start with a two-byte header like `8C 0C`, `8C 06` and `8C 0A'. These are Oodle headers for the Kraken, Leviathan and Mermaid compression methods. These are not exhaustive and include ones that have an uncompressed payload, but they all feed into Oodle.
 
 The block boundaries do not correspond to any file boundaries, this information is contained elsewhere.
 
 ## Bundle index format
-At the top level of the bundle tree there are two files beginning with underscores that of which contain all the bundle and file information: `_.index.bin` and `_.index.txt`. `_.index.txt` removed in Patch 3.11.2.2.
-
-The UTF-8 encoded text file contains more than half a million lines of path-like strings. Lines in the text index are either a bundle name or a full file path. The list of paths below a bundle name are the files in that bundle.
+At the top level of the bundle tree there are two files beginning with underscores that of which contain all the bundle and file information: `_.index.bin`.
 
 The binary index file is a compressed bundle that does not contain any data from files. Instead, it holds several lists of information needed to find the containing bundle and the extents for logical files.
 
@@ -110,14 +108,3 @@ If it's out of bounds the string is inserted as-is at the end of the list.
 In the generation phase there is alternating non-zero words and strings.
 The word is again a one-based index into the reference base list. if the index is in bounds the string is appended to a copy of the base string and recorded as an output.
 If it is out of bounds the string is recorded as-is as an output.
-
-## Resolving a file
-* Look up the full file path in the text index to determine which bundle the file belongs to and which position N in the bundle the file has, by the order in which the paths appear.
-
-* Search the bundle section in the binary index to find the bundle by name, noting which index in the section it was found at.
-
-* Iterate the file info section in the binary index until you find the Nth entry with a `bundle_index` matching the bundle index.
-
-* The `file_offset` and `file_size` are the extents of the file in the decompressed bundle.
-
-* Decompress the blocks of the bundle that cover the file and the data can be obtained.
