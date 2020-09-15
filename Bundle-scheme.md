@@ -28,7 +28,7 @@ for (i = 0; i < head.block_count; ++i) {
 }
 ```
 
-At the end of the file are compressed blocks of varying sizes which when uncompressed are 256 KiB in size (matching the common value in the `uncompressed_block_granularity` header?), except for the last one which may be less.
+At the end of the file are compressed blocks of varying sizes which when uncompressed are 256 KiB in size (matching the common value in the `uncompressed_block_granularity` header?), except for the last one which may be less. The last one is `uncompressed_size-256*1024*(block_count-1)`.
 
 Blocks start with a two-byte header like `8C 0C`, `8C 06` and `8C 0A`. These are Oodle headers for the Kraken, Leviathan and Mermaid compression methods. These are not exhaustive and include ones that have an uncompressed payload, but they all feed into Oodle.
 
