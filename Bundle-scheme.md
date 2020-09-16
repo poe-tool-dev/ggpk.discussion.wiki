@@ -88,7 +88,7 @@ local int bundle_start = FTell();
 ubyte path_rep_bundle[FileSize() - bundle_start];
 ```
 
-The list of `file_info` is ordered by `bundle_index` and `file_offset`. There may be several files with the same `(bundle_index, file_offset, file_size)` in a particular bundle. While identical content-wise they have different values `unk`, hinting that this is probably value derived from the file name or full path.
+The list of `file_info` is ordered by `bundle_index`. For groups with equal `bundle_index` the beginning of the list is ordered by distinct values of `file_offset`. Following those there may be several files with the same `(bundle_index, file_offset, file_size)`, denoting distinct files that have the same payload. While identical content-wise they have different values `unk`, hinting that this is probably derived from the file name or full path.
 
 The bundle at the end of the binary index file contains information on how to generate a set of paths from base paths and append operations. The entries in `path_rep` indicate the specification extents for this payload. Each element slices out a part of the payload at offset `payload_offset` of size `payload_size`.
 
