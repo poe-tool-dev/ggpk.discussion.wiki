@@ -60,7 +60,7 @@ struct files_t
     local int i;
     for (i = 0; i < file_count; ++i) {
         struct {
-            uint32 unk[2];
+            uint64 hash <format=hex>;
             uint32 bundle_index <comment=BundleIndexComment>;
             uint32 file_offset;
             uint32 file_size;
@@ -76,7 +76,7 @@ string BundleIndexComment(int bundle_index)
 uint32 path_rep_count;
 struct path_rep_t
 {
-    uint32 unk[2];
+    uint64 hash <format=hex>;
     uint32 payload_offset;
     uint32 payload_size;
     uint32 payload_recursive_size;
