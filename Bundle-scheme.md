@@ -90,9 +90,13 @@ ubyte path_rep_bundle[FileSize() - bundle_start];
 
 The list of `file_info` is ordered by `bundle_index`. For groups with equal `bundle_index` the beginning of the list is ordered by distinct values of `file_offset`. Following those there may be several files with the same `(bundle_index, file_offset, file_size)`, denoting distinct files that have the same payload.
 
-The hash field is the [FNV1a](https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash) hash of the full file path in lower case. This hash is also salted with `++` suffixed at the end of the file name, thus taking the format `<lower_file_name>++`. For example the file `Art/UIDivinationImages.txt` will become `art/uidivinationimages.txt++` and result in the hash `0x574cc9062dcda786`. This can be used for looking up a file to it's corresponding section of a bundle.
+The hash field is the [FNV1a](https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash) hash of the full file path in lower case. This hash is also salted with `++` suffixed at the end of the file name, thus taking the format `<lower_file_name>++`.
+
+For example the file `Art/UIDivinationImages.txt` will become `art/uidivinationimages.txt++` and resulting hash `0x574cc9062dcda786`. This can be used for looking up a file to it's corresponding section of a bundle.
 
 The bundle at the end of the binary index file contains information on how to generate a set of paths from base paths and append operations. The entries in `path_rep` indicate the specification extents for this payload. Each element slices out a part of the payload at offset `payload_offset` of size `payload_size`.
+
+The hash field of `path_rep` is also a [FNV1a](https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash) hash and follows the same structure as the file hash, lowercase name with `++` suffixed at the end. The trailing slash is also removed so the directory `Art/` will become `art++`
 
 When using `payload_size` to generate paths for all slices, the number of paths is equal to the number of files.
 
