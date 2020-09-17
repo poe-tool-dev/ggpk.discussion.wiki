@@ -22,9 +22,9 @@ struct head_payload_t {
 } head;
 local int i <hidden=true>;
 for (i = 0; i < head.block_count; ++i) {
-    struct entry_t {
+    struct block_t {
         ubyte data[head.block_sizes[i]];
-    } entry;
+    } block;
 }
 ```
 
