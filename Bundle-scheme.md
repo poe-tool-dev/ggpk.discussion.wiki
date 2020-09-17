@@ -96,7 +96,7 @@ For example the file `Art/UIDivinationImages.txt` will become `art/uidivinationi
 
 The bundle at the end of the binary index file contains information on how to generate a set of paths from base paths and append operations. The entries in `path_rep` indicate the specification extents for this payload. Each element slices out a part of the payload at offset `payload_offset` of size `payload_size`.
 
-The hash field of `path_rep` is also a [FNV1a](https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash) hash and follows the same structure as the file hash, lowercase name with `++` suffixed at the end. The trailing slash is also removed so the directory `Art/` will become `art++`
+The hash field of `path_rep` is also a [FNV1a](https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash) hash. The path name is keep in upper & lowercase unlike the `file_info` hash but has the trailing `/` stripped off the end and suffixed with `++`. For example `Art/2DArt/SkillIcons/passives/Assassin/4K/` will become `Art/2DArt/SkillIcons/passives/Assassin/4K++` and have a hash of `0xe8deca74810f821f`.
 
 When using `payload_size` to generate paths for all slices, the number of paths is equal to the number of files.
 
