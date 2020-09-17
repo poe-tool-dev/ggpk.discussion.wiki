@@ -116,7 +116,3 @@ If it's out of bounds the string is inserted as-is at the end of the list.
 In the generation phase there is alternating non-zero words and strings.
 The word is again a one-based index into the reference base list. if the index is in bounds the string is appended to a copy of the base string and recorded as an output.
 If it is out of bounds the string is recorded as-is as an output.
-
-## Filename Resolve
-
-WIP
