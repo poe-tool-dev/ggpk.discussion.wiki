@@ -1,0 +1,31 @@
+Some of these implementations may be more complete than others.
+
+## libooz/libbun (zao)
+
+https://github.com/zao/ooz
+
+Ooz shared library (`.DLL`/`.so`) for Oodle decompression and Bun library/tool with a C API suitable for FFI/interop - reads and extracts bundle contents from a Steam game directory or a PC Standalone GGPK.
+
+Original Ooz code by powzix/rarten, adapted into a library.
+
+## PyPoE (Omega_K2)
+
+https://github.com/OmegaK2/PyPoE
+
+PyPoE is growing support for parsing the bundle structure.
+
+## PoETool (Eingin)
+
+https://github.com/Eingin/PoETool
+
+Interactive command line tool for interacting with Path of Exiles data, very much WIP.
+
+## PoeSharp (andreandersen)
+
+https://github.com/andreandersen/PoeSharp/tree/new
+
+WIP C# Library to deal with PoE stuff, partial bundle support.
+
+## PoE-Asset-Updater (WhiteFang5)
+
+PoE Asset Updater is a CLI tool built specifically to update the PoE asset files of the PoE Overlay.
