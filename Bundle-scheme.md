@@ -32,6 +32,8 @@ At the end of the file are compressed blocks of varying sizes which when uncompr
 
 Blocks start with a two-byte header like `8C 0C`, `8C 06` and `8C 0A`. These are Oodle headers for the Kraken, Leviathan and Mermaid compression methods. These are not exhaustive and include ones that have an uncompressed payload, but they all feed into Oodle.
 
+Note that Oodle decompressors might **write up to 64 bytes out of bounds** at the end of the buffer, so when calling one make sure to over-allocate the buffer but still pass in the actual decompressed payload size.
+
 The block boundaries do not correspond to any file boundaries, this information is contained elsewhere.
 
 ## Bundle index format
