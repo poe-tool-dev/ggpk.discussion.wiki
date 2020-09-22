@@ -28,4 +28,6 @@ WIP C# Library to deal with PoE stuff, partial bundle support.
 
 ## PoE-Asset-Updater (WhiteFang5)
 
+https://github.com/WhiteFang5/PoE-Asset-Updater
+
 PoE Asset Updater is a CLI tool built specifically to update the PoE asset files of the PoE Overlay.
