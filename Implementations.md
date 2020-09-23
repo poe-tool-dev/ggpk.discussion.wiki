@@ -31,3 +31,9 @@ WIP C# Library to deal with PoE stuff, partial bundle support.
 https://github.com/WhiteFang5/PoE-Asset-Updater
 
 PoE Asset Updater is a CLI tool built specifically to update the PoE asset files of the PoE Overlay.
+
+## gooz (It That Barks)
+
+https://github.com/oriath-net/gooz
+
+A Go port of ooz, an open-source Kraken / Mermaid / Selkie / Leviathan / LZNA / Bitknit decompressor.
