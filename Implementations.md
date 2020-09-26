@@ -37,3 +37,11 @@ PoE Asset Updater is a CLI tool built specifically to update the PoE asset files
 https://github.com/oriath-net/gooz
 
 A Go port of ooz, an open-source Kraken / Mermaid / Selkie / Leviathan / LZNA / Bitknit decompressor.
+
+## Path of Building Exporter (PathOfBuildingCommunity)
+
+https://github.com/PathOfBuildingCommunity/PathOfBuilding
+
+Path of Building Community Fork comes with a .dat file viewer written in Lua that lets you export their contents via custom scripts.
+
+Supports PC international realm standalone GGPK. Depends on zao's libbun (not included).
