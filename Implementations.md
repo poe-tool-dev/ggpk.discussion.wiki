@@ -45,3 +45,9 @@ https://github.com/PathOfBuildingCommunity/PathOfBuilding
 Path of Building Community Fork comes with a .dat file viewer written in Lua that lets you export their contents via custom scripts.
 
 Supports PC international realm standalone GGPK. Depends on zao's libbun (not included).
+
+## VisualBundle (aianlinb)
+
+https://github.com/aianlinb/LibBundle
+
+A C# visual program to deal with bundle.
