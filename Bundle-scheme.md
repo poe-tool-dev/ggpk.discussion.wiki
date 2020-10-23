@@ -102,7 +102,9 @@ The hash field of `path_rep` is also a [FNV1a](https://en.wikipedia.org/wiki/Fow
 
 When using `payload_size` to generate paths for all slices, the number of paths is equal to the number of files.
 
-The `payload_recursive_size` in `path_rep_t` can be compared to `payload_size`, when different, you can generated paths again, using the `payload_recursive_size` as size (instead of `payload_size`). In all observed cases this was successful and generated a new & longer list of paths. Not sure what they're used for yet, but it kinda works.
+The `payload_recursive_size` field in `path_rep_t` is similar to `payload_size` but also generates file paths from all subdirectories of the directory entry. Some directory entries generate no paths of their own when using `payload_size` as they have no files of their own, just subdirectories.
+
+The name of a directory is not explicitly expressed but can for non-empty directories be obtained by finding the last slash in any generated path in a directory. All generated file paths in a directory entry share the same parent directory, path generation may not introduce additional subdirectories.
 
 ## Path specification encoding
 A path specification section has two kinds of elements, an unsigned 32-bit integers and null-terminated narrow strings.
