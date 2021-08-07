@@ -4,7 +4,7 @@ Some of these implementations may be more complete than others.
 
 https://github.com/zao/ooz
 
-Ooz shared library (`libozz.dll`/`liblibozz.so`) for Oodle decompression and Bun library/tool with a C API suitable for FFI/interop - reads and extracts bundle contents from a Steam game directory or a PC Standalone GGPK. Tested on x64 Windows and Debian.
+Ooz shared library (`libooz.dll`/`liblibooz.so`) for Oodle decompression and Bun library/tool with a C API suitable for FFI/interop - reads and extracts bundle contents from a Steam game directory or a PC Standalone GGPK. Tested on x64 Windows and Debian.
 
 Original Ooz code by powzix/rarten, adapted into a library.
 
