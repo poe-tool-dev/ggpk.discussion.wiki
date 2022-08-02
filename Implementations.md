@@ -46,12 +46,6 @@ Path of Building Community Fork comes with a .dat file viewer written in Lua tha
 
 Supports PC international realm standalone GGPK. Depends on zao's libbun (not included).
 
-## VisualBundle/LibBundle (aianlinb)
-
-https://github.com/aianlinb/LibBundle
-
-A C# visual program to deal with bundle.
-
 ## VisualGGPK2 (aianlinb)
 
 https://github.com/aianlinb/LibGGPK2
